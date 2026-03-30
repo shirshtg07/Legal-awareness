@@ -349,15 +349,70 @@ function initMobileNav(){
   const details = $("#mobileNav");
   if(!details) return;
 
+  const header = $("header.site-header");
+  function syncHeaderHeight(){
+    if(!header) return;
+    const h = Math.max(0, Math.round(header.getBoundingClientRect().height));
+    document.documentElement.style.setProperty("--headerH", `${h}px`);
+  }
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight);
+
+  const summary = details.querySelector("summary");
+  let closeTimer = null;
+  const CLOSE_MS = 200;
+
+  function openMenu(){
+    if(closeTimer){
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    details.dataset.closing = "false";
+    details.setAttribute("open", "");
+    syncHeaderHeight();
+  }
+
+  function closeMenuAnimated(){
+    if(!details.hasAttribute("open")) return;
+    if(closeTimer) window.clearTimeout(closeTimer);
+    details.dataset.closing = "true";
+    closeTimer = window.setTimeout(() => {
+      details.removeAttribute("open");
+      details.dataset.closing = "false";
+      closeTimer = null;
+    }, CLOSE_MS);
+  }
+
+  // Override native toggle so we can animate close.
+  if(summary){
+    summary.addEventListener("click", (e) => {
+      e.preventDefault();
+      if(details.hasAttribute("open")) closeMenuAnimated();
+      else openMenu();
+    });
+  }
+
   // Close on navigation click.
   details.addEventListener("click", (e) => {
     const a = e.target.closest("a");
-    if(a) details.removeAttribute("open");
+    if(a) closeMenuAnimated();
   });
 
   // ESC closes.
   window.addEventListener("keydown", (e) => {
-    if(e.key === "Escape") details.removeAttribute("open");
+    if(e.key === "Escape") closeMenuAnimated();
+  });
+
+  // Click outside closes.
+  document.addEventListener("click", (e) => {
+    if(!details.hasAttribute("open")) return;
+
+    const panel = details.querySelector(".card");
+    const summary = details.querySelector("summary");
+    if(panel && panel.contains(e.target)) return;
+    if(summary && summary.contains(e.target)) return;
+
+    closeMenuAnimated();
   });
 }
 

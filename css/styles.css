@@ -398,17 +398,102 @@ footer a{ color: var(--muted); }
 
 /* Responsive */
 @media (max-width: 980px){
+  header.site-header{
+    /* Opaque header on mobile (no transparency) */
+    background: var(--surface);
+    backdrop-filter: none;
+  }
+
   .hero{ grid-template-columns: 1fr; }
   .grid.cols-3{ grid-template-columns: 1fr; }
   .grid.cols-2{ grid-template-columns: 1fr; }
   footer .cols{ grid-template-columns: 1fr; }
   nav.primary{ display:none; }
   .mobile-nav{ display:block; }
-  .search{ min-width: 190px; }
+  .header-inner{ flex-wrap: wrap; }
+
+  /* Put menu + brand on top row, search on full row */
+  .brand{ flex: 1 1 auto; min-width: 220px; }
+  .mobile-nav{ order: 2; margin-left: auto; }
+  .header-actions{ order: 3; flex: 1 1 100%; }
+  .search{ min-width: 0; width: 100%; max-width: none; }
+
+  /* Mobile menu: make it a real overlay panel (not constrained to the tiny details width) */
+  .mobile-nav{ position: relative; }
+  .mobile-nav summary{ white-space: nowrap; }
+
+  /* Mobile menu: overlay panel (does NOT push page down) + smooth animation */
+  .mobile-nav{ z-index: 90; }
+
+  /* Backdrop */
+  .mobile-nav::before{
+    content: "";
+    position: fixed;
+    /* Don't darken the sticky header area */
+    inset: calc(var(--headerH, 72px)) 0 0 0;
+    background: rgba(2, 6, 23, .35);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .18s ease, visibility 0s linear .18s;
+    z-index: 89;
+  }
+  .mobile-nav[open]::before{
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .18s ease;
+  }
+  .mobile-nav[data-closing="true"]::before{
+    opacity: 0;
+    visibility: visible;
+    pointer-events: none;
+    transition: opacity .18s ease;
+  }
+
+  .mobile-nav > .card{
+    position: fixed;
+    right: 12px;
+    left: 12px;
+    top: calc(var(--headerH, 72px) + 10px);
+    width: min(380px, calc(100% - 24px));
+    margin-top: 0 !important;
+    padding: 12px !important;
+    background: var(--surface);
+    max-height: calc(100vh - var(--headerH, 72px) - 24px);
+    overflow: auto;
+    opacity: 0;
+    transform: translateY(-10px);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity .18s ease,
+      transform .18s ease,
+      visibility 0s linear .18s;
+    z-index: 91;
+  }
+  .mobile-nav[open] > .card{
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .mobile-nav[data-closing="true"] > .card{
+    opacity: 0;
+    transform: translateY(-10px);
+    visibility: visible;
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+
+  .mobile-nav .nav-link{ display:block; }
 }
 
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior: auto; }
   .reveal{ transition: none; }
   .btn{ transition: none; }
+  .mobile-nav > .card{ transition: none !important; }
+  .mobile-nav::before{ transition: none !important; }
 }
