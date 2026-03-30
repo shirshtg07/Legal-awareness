@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Legal Terms Dictionary • Legal Awareness (India)</title>
+  <meta name="description" content="Simple dictionary of common legal terms like FIR, affidavit, bail, in easy Hindi + English with what-to-do tips." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Home">
+        <div class="mark" aria-hidden="true">LA</div>
+        <div class="title">
+          <strong>Legal Awareness</strong>
+          <span>Legal Terms Dictionary</span>
+        </div>
+      </a>
+
+      <nav id="primaryNav" class="primary" aria-label="Primary navigation"></nav>
+
+      <details id="mobileNav" class="mobile-nav" aria-label="Mobile menu">
+        <summary class="btn small">Menu</summary>
+        <div class="card" style="padding:10px;margin-top:10px">
+          <div id="mobileNavLinks" class="grid" style="gap:6px"></div>
+        </div>
+      </details>
+
+      <div class="header-actions">
+        <div class="search" aria-label="Search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg>
+          <input id="site-search" type="search" placeholder="Search site…" aria-label="Search the site" autocomplete="off" />
+          <div id="searchResults" class="search-results" aria-expanded="false" role="listbox"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" style="padding-top:18px">
+    <section class="card" id="terms" style="padding:16px">
+      <div class="tagline">Know Your Rights, Stay Protected</div>
+      <h1 style="font-size:var(--h2);margin:10px 0 0">Legal Help Simplified / Legal Terms Dictionary</h1>
+      <p style="margin:10px 0 0;color:#475569">No confusing words. Each term includes a “What to do” tip.</p>
+
+      <hr class="sep" />
+      <div class="grid cols-2" style="align-items:end">
+        <div>
+          <b>Filter</b>
+          <div class="chips" id="termChips" style="margin-top:10px"></div>
+        </div>
+        <div>
+          <b>Search terms</b>
+          <input id="termSearch" class="input" placeholder="Type: FIR, bail, affidavit…" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid cols-2" id="termList"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="card" style="padding:14px">
+      <b>Note</b>
+      <p style="margin:8px 0 0;color:#475569">If a term is unclear, ask in FAQ. Last updated: <span id="lastUpdated"></span></p>
+    </div>
+  </footer>
+
+  <div class="emergency-fab">
+    <button id="emergencyOpen" class="btn danger" type="button">Emergency Help / आपात मदद</button>
+  </div>
+
+  <div id="emergencyDialog" class="dialog-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="dialog">
+      <div class="head">
+        <b>Emergency Help / आपात मदद</b>
+        <button id="emergencyClose" class="btn small" type="button">Close</button>
+      </div>
+      <div id="emergencyBody" class="body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

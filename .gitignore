@@ -1,0 +1,13 @@
+.DS_Store
+.tmp
+*.log
+/tmp/
+
+# Local tooling
+node_modules/
+
+# Editor
+.vscode/
+
+# OS / misc
+Thumbs.db

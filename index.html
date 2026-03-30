@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Legal Awareness for Common Citizens in India</title>
+  <meta name="description" content="Know your rights, file complaints step-by-step, cybercrime help, consumer complaint guidance, and legal terms simplified." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Home">
+        <div class="mark" aria-hidden="true">LA</div>
+        <div class="title">
+          <strong>Legal Awareness</strong>
+          <span>India • Simple Hindi + English</span>
+        </div>
+      </a>
+
+      <nav id="primaryNav" class="primary" aria-label="Primary navigation"></nav>
+
+      <details id="mobileNav" class="mobile-nav" aria-label="Mobile menu">
+        <summary class="btn small">Menu</summary>
+        <div class="card" style="padding:10px;margin-top:10px">
+          <div id="mobileNavLinks" class="grid" style="gap:6px"></div>
+        </div>
+      </details>
+
+      <div class="header-actions">
+        <div class="search" aria-label="Search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg>
+          <input id="site-search" type="search" placeholder="Search: FIR, 1930, consumer…" aria-label="Search the site" autocomplete="off" />
+          <div id="searchResults" class="search-results" aria-expanded="false" role="listbox"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" id="home">
+      <div class="card reveal">
+        <div class="tagline" id="tagline">Know Your Rights, Stay Protected</div>
+        <h1>Legal Awareness for Common Citizens in India</h1>
+        <p>
+          Simple, practical steps for real problems: FIR confusion, cyber fraud reporting, consumer complaints, and basic rights.
+          Designed for children, adults, and elders.
+        </p>
+
+        <div class="badges" id="heroBadges"></div>
+
+        <div class="quick-actions" id="homeQuick" aria-label="Quick access"></div>
+
+        <p id="videoNote" style="margin-top:14px;color:#475569"></p>
+      </div>
+
+      <div class="card hero-illustration reveal">
+        <div class="illus">
+          <h3>Start here (2 minutes)</h3>
+          <p class="mini">Pick your situation. We will show “What to do” step-by-step.</p>
+          <div class="grid cols-2" style="margin-top:10px">
+            <a class="btn danger" href="cyber-help.html">Cyber fraud / 1930</a>
+            <a class="btn primary" href="complaint-guide.html">File complaint / FIR</a>
+            <a class="btn" href="rights.html">Know rights</a>
+            <a class="btn" href="legal-terms.html">Legal terms</a>
+          </div>
+          <hr class="sep" />
+          <div style="color:#475569">
+            <b>Reminder:</b> Keep proof — screenshots, bills, transaction IDs.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Why legal awareness matters / क्यों जरूरी है</h2>
+      <p class="lead">No heavy jargon. Just clear steps and friendly guidance.</p>
+      <div id="homeWhy"></div>
+    </section>
+
+    <section class="section">
+      <h2>How we help / हम कैसे मदद करते हैं</h2>
+      <div class="grid cols-3" id="homeHelp"></div>
+    </section>
+
+    <section class="section">
+      <h2>Designed for all ages / सभी उम्र के लिए</h2>
+      <p class="lead">Big buttons, clear layouts, simple Hindi + English mix.</p>
+      <div class="grid cols-3" id="homeAudience"></div>
+    </section>
+
+    <section class="section">
+      <h2>Downloadable Guides (PDF)</h2>
+      <div class="card feature reveal" style="padding:16px" id="homeDownloads"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="cols">
+      <div class="card" style="padding:14px">
+        <b>Disclaimer</b>
+        <p style="margin:8px 0 0">This website provides general awareness, not legal advice. For emergencies, contact official helplines or authorities.</p>
+        <p style="margin:10px 0 0;color:#475569">Last updated: <span id="lastUpdated"></span></p>
+      </div>
+      <div class="card" style="padding:14px">
+        <b>Need help now?</b>
+        <p style="margin:8px 0 0;color:#475569">Use the always-visible Emergency Help button.</p>
+        <a class="btn danger" href="cyber-help.html">Cyber help</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="emergency-fab">
+    <button id="emergencyOpen" class="btn danger" type="button">Emergency Help / आपात मदद</button>
+  </div>
+
+  <div id="emergencyDialog" class="dialog-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="dialog">
+      <div class="head">
+        <b>Emergency Help / आपात मदद</b>
+        <button id="emergencyClose" class="btn small" type="button">Close</button>
+      </div>
+      <div id="emergencyBody" class="body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

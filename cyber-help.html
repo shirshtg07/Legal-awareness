@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cyber Crime Help • Legal Awareness (India)</title>
+  <meta name="description" content="Types of cyber crimes, what to do immediately, helpline 1930, and reporting button to official portal." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Home">
+        <div class="mark" aria-hidden="true">LA</div>
+        <div class="title">
+          <strong>Legal Awareness</strong>
+          <span>Cyber Crime Help</span>
+        </div>
+      </a>
+
+      <nav id="primaryNav" class="primary" aria-label="Primary navigation"></nav>
+
+      <details id="mobileNav" class="mobile-nav" aria-label="Mobile menu">
+        <summary class="btn small">Menu</summary>
+        <div class="card" style="padding:10px;margin-top:10px">
+          <div id="mobileNavLinks" class="grid" style="gap:6px"></div>
+        </div>
+      </details>
+
+      <div class="header-actions">
+        <div class="search" aria-label="Search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg>
+          <input id="site-search" type="search" placeholder="Search: fraud, phishing, 1930…" aria-label="Search the site" autocomplete="off" />
+          <div id="searchResults" class="search-results" aria-expanded="false" role="listbox"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" style="padding-top:18px">
+    <section class="card" id="cyber" style="padding:16px">
+      <div class="tagline">Know Your Rights, Stay Protected</div>
+      <h1 style="font-size:var(--h2);margin:10px 0 0">Cyber Crime Help / साइबर मदद</h1>
+      <p style="margin:10px 0 0;color:#475569">
+        If money is being lost right now, call <b>1930</b> first. Then report on the official portal.
+      </p>
+      <div class="badges" style="margin-top:12px">
+        <a class="btn danger" href="tel:1930">Call 1930</a>
+        <a class="btn danger" target="_blank" rel="noopener" href="https://cybercrime.gov.in/">Report Cyber Crime Now</a>
+        <button class="btn small listen-btn" data-target="#cyber">Listen / सुनें</button>
+      </div>
+    </section>
+
+    <section class="section" id="types">
+      <h2>What to do immediately / तुरंत क्या करें</h2>
+      <div id="cyberImmediate"></div>
+    </section>
+
+    <section class="section">
+      <h2>Types of cyber crimes / साइबर अपराध के प्रकार</h2>
+      <p class="lead">Choose the closest type and follow the steps.</p>
+      <div class="grid cols-2" id="cyberTypes"></div>
+    </section>
+
+    <section class="section">
+      <h2>Common mistakes to avoid / आम गलतियाँ</h2>
+      <div class="card feature reveal" style="padding:16px">
+        <ul class="list">
+          <li>Never share OTP / PIN / CVV.</li>
+          <li>Don’t install unknown “remote access” apps (AnyDesk/TeamViewer) if someone asks.</li>
+          <li>Don’t delete evidence (chats, emails, SMS).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="card" style="padding:14px">
+      <b>Disclaimer</b>
+      <p style="margin:8px 0 0;color:#475569">Awareness only — not legal advice. Last updated: <span id="lastUpdated"></span></p>
+    </div>
+  </footer>
+
+  <div class="emergency-fab">
+    <button id="emergencyOpen" class="btn danger" type="button">Emergency Help / आपात मदद</button>
+  </div>
+
+  <div id="emergencyDialog" class="dialog-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="dialog">
+      <div class="head">
+        <b>Emergency Help / आपात मदद</b>
+        <button id="emergencyClose" class="btn small" type="button">Close</button>
+      </div>
+      <div id="emergencyBody" class="body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
