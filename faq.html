@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>FAQ + Ask a Question • Legal Awareness (India)</title>
+  <title>FAQ & Help - RightsGuard</title>
   <meta name="description" content="Expandable FAQs, an Ask-a-Question form, and a simple chatbot UI for FIR, cyber fraud, and consumer complaints." />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -13,9 +13,9 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Home">
-        <div class="mark" aria-hidden="true">LA</div>
+        <div class="mark" aria-hidden="true">RG</div>
         <div class="title">
-          <strong>Legal Awareness</strong>
+          <strong>RightsGuard</strong>
           <span>FAQ + Ask</span>
         </div>
       </a>
@@ -42,10 +42,10 @@
   <main id="main" class="container" style="padding-top:18px">
     <section class="card" id="faq" style="padding:16px">
       <div class="tagline">Know Your Rights, Stay Protected</div>
-      <h1 style="font-size:var(--h2);margin:10px 0 0">FAQ + Ask a Question / सवाल पूछें</h1>
+      <h1 style="font-size:var(--h2);margin:10px 0 0">FAQ + Ask a Question</h1>
       <p style="margin:10px 0 0;color:#475569">Simple answers. Friendly steps. No judgement.</p>
       <div class="badges" style="margin-top:12px">
-        <button class="btn small listen-btn" data-target="#faq">Listen / सुनें</button>
+        <button class="btn small listen-btn" data-target="#faq">Listen</button>
         <a class="btn" href="complaint-guide.html">Complaint Guide</a>
         <a class="btn danger" href="cyber-help.html">Cyber Help</a>
       </div>
@@ -58,17 +58,17 @@
 
     <section class="section">
       <h2>Ask a Question (demo form)</h2>
-      <p class="lead">Write simple. Hindi/English both ok. This demo does not store or send data.</p>
+      <p class="lead">Write simple. This demo form does not store or send data.</p>
       <div class="grid cols-2">
         <div class="card feature reveal" style="padding:16px">
-          <b>Helpful prompts / मदद के सवाल</b>
+          <b>Question Prompts</b>
           <div id="askPrompts"></div>
         </div>
 
         <div class="card feature reveal" style="padding:16px">
           <form id="askForm">
-            <label for="question" style="display:block;font-weight:700">Your question / आपका सवाल</label>
-            <textarea id="question" name="question" rows="6" style="width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(15,23,42,.14);background:rgba(241,245,249,.65)" placeholder="Example: ‘UPI fraud hua, kya kare?’"></textarea>
+            <label for="question" style="display:block;font-weight:700">Your Question</label>
+            <textarea id="question" name="question" rows="6" style="width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(15,23,42,.14);background:rgba(241,245,249,.65)" placeholder="Example: 'UPI fraud - what to do?'"></textarea>
             <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
               <button class="btn primary" type="submit">Get suggestion</button>
               <a class="btn danger" href="tel:1930">Call 1930</a>
@@ -108,13 +108,13 @@
   </footer>
 
   <div class="emergency-fab">
-    <button id="emergencyOpen" class="btn danger" type="button">Emergency Help / आपात मदद</button>
+    <button id="emergencyOpen" class="btn danger" type="button">Emergency Help</button>
   </div>
 
   <div id="emergencyDialog" class="dialog-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="dialog">
       <div class="head">
-        <b>Emergency Help / आपात मदद</b>
+        <b>Emergency Help</b>
         <button id="emergencyClose" class="btn small" type="button">Close</button>
       </div>
       <div id="emergencyBody" class="body"></div>

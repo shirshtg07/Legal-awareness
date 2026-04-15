@@ -9,6 +9,7 @@ import {
   cyberImmediateSteps,
   legalTerms,
   legalTermCategories,
+  legalTermsTranslations,
   faqItems,
   slug,
   audienceCards,
@@ -22,6 +23,11 @@ import {
   askQuestionPrompts,
   contentDisclaimerShort,
   lastUpdated,
+  supportedLanguages,
+  rightsTranslations,
+  complaintGuideTranslations,
+  cyberImmediateStepsTranslations,
+  cyberCrimesTranslations,
 } from "./data.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -655,6 +661,7 @@ function renderRights(){
   if(!chips || !list) return;
 
   let active = "all";
+  let currentLang = "en";
 
   function setActive(id){
     active = id;
@@ -664,33 +671,74 @@ function renderRights(){
     render();
   }
 
+  function getTranslation(rightId, lang) {
+    if (rightsTranslations[rightId] && rightsTranslations[rightId][lang]) {
+      return rightsTranslations[rightId][lang];
+    }
+    return null;
+  }
+
+  function renderLanguageSelector(rightId) {
+    return `
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <label style="font-weight:600;color:#1e293b">Language:</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${supportedLanguages.map(lang => `
+            <button class="lang-btn" data-lang="${lang.code}" data-right="${rightId}" 
+              style="padding:6px 12px;border:2px solid #e2e8f0;border-radius:8px;background:#f8fafc;cursor:pointer;font-size:13px;font-weight:500;transition:all 0.2s;${currentLang === lang.code ? 'border-color:#3b82f6;background:#dbeafe;color:#1e40af' : ''}"
+              ${currentLang === lang.code ? 'aria-pressed="true"' : ''}>
+              ${lang.flag} ${lang.name}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function render(){
     const filtered = rightsCategories.filter(c => active === "all" ? true : c.id === active);
-    list.innerHTML = filtered.map(c => `
-      <section id="${c.id}" class="card feature reveal" style="padding:16px">
-        <div class="kicker">${escapeHtml(c.icon)} ${escapeHtml(c.title)}</div>
-        <p style="margin-top:10px;color:#475569">${escapeHtml(c.summary)}</p>
-        <ul class="list">${c.points.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
-        <hr class="sep" />
-        <b>What to do / क्या करें</b>
-        <ul class="list">${c.whatToDo.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
-        <div class="video-box">
-          <strong>Video / वीडियो</strong><div>${escapeHtml(c.videoHint)}</div>
-        </div>
-        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn small listen-btn" data-target="#${c.id}">Listen / सुनें</button>
-          <a class="btn small" href="complaint-guide.html">Go to Complaint Guide</a>
-        </div>
-      </section>
-    `).join("");
+    list.innerHTML = filtered.map(c => {
+      const translation = getTranslation(c.id, currentLang);
+      const data = translation || c;
+      
+      return `
+        <section id="${c.id}" class="card feature reveal" style="padding:16px">
+          <div class="kicker">${escapeHtml(c.icon)} ${escapeHtml(data.title)}</div>
+          <p style="margin-top:10px;color:#475569">${escapeHtml(data.summary)}</p>
+          <ul class="list">${data.points.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+          <hr class="sep" />
+          <b>What to do</b>
+          <ul class="list">${data.whatToDo.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            ${renderLanguageSelector(c.id)}
+          </div>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn small" href="complaint-guide.html">Go to Complaint Guide</a>
+          </div>
+        </section>
+      `;
+    }).join("");
+
+    // Add language button event listeners
+    $$(".lang-btn", list).forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const clickedBtn = e.currentTarget;
+        const lang = clickedBtn.dataset.lang;
+        if(lang){
+          currentLang = lang;
+          render();
+        }
+      });
+    });
 
     initReveal();
     initAudio();
   }
 
   chips.innerHTML = [
-    { id: "all", label: "All / सभी" },
-    ...rightsCategories.map(c => ({ id: c.id, label: c.title.split("/")[0].trim() })),
+    { id: "all", label: "All" },
+    ...rightsCategories.map(c => ({ id: c.id, label: c.title })),
   ].map(c => `<button class="chip" type="button" data-id="${c.id}" aria-pressed="${c.id === active ? "true" : "false"}">${escapeHtml(c.label)}</button>`).join("");
 
   chips.addEventListener("click", (e) => {
@@ -709,23 +757,63 @@ function renderComplaintGuides(){
   const list = $("#complaintList");
   if(!list) return;
 
-  list.innerHTML = complaintGuides.map(g => `
+  let currentLang = "en";
+
+  function getComplaintTranslation(guideId, lang) {
+    if (complaintGuideTranslations[guideId] && complaintGuideTranslations[guideId][lang]) {
+      return complaintGuideTranslations[guideId][lang];
+    }
+    return null;
+  }
+
+  function renderLanguageSelector(guideId) {
+    return `
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <label style="font-weight:600;color:#1e293b">Language:</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${supportedLanguages.map(lang => `
+            <button class="lang-btn-guide" data-lang="${lang.code}" data-guide="${guideId}" 
+              style="padding:6px 12px;border:2px solid #e2e8f0;border-radius:8px;background:#f8fafc;cursor:pointer;font-size:13px;font-weight:500;transition:all 0.2s;${currentLang === lang.code ? 'border-color:#3b82f6;background:#dbeafe;color:#1e40af' : ''}"
+              ${currentLang === lang.code ? 'aria-pressed="true"' : ''}>
+              ${lang.flag} ${lang.name}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function render(){
+    list.innerHTML = complaintGuides.map(g => {
+      const translation = getComplaintTranslation(g.id, currentLang);
+      const data = translation || g;
+      
+      return `
     <section id="${g.id}" class="card feature reveal" style="padding:16px">
-      <div class="kicker">🧾 ${escapeHtml(g.title)}</div>
-      <p style="margin:10px 0 0;color:#475569"><b>${escapeHtml(g.badge)}</b> — simple steps you can follow.</p>
+      <div class="kicker">🧾 ${escapeHtml(data.title)}</div>
+      <p style="margin:10px 0 0;color:#475569"><b>${escapeHtml(data.badge)}</b> — simple steps you can follow.</p>
 
       <div class="flow">
-        ${g.steps.map((s, idx) => `
+        ${data.steps.map((s, idx) => `
           <div class="step">
             <b>${escapeHtml(`Step ${idx + 1}`)}</b>
-            <div style="color:#475569">${escapeHtml(s.replace(/^Step \d+:\s*/i, ""))}</div>
+            <div style="color:#475569">${escapeHtml(s.replace(/^Step \d+:\s*/i, "").replace(/^चरण \d+:\s*/i, "").replace(/^पायरी \d+:\s*/i, ""))}</div>
           </div>
         `).join("")}
       </div>
 
+      <div style="margin-top:12px">
+        ${renderLanguageSelector(g.id)}
+      </div>
+
       <div class="video-box">
         <strong>Video tutorial / वीडियो</strong>
-        <div>Optional: add your own screen-recording video for this guide.</div>
+        ${g.videoUrl ? `
+          <div style="margin-top:12px">
+            <p style="color:#475569;margin:0 0 8px 0">${g.videoTitle || "Watch this tutorial"}</p>
+            <iframe width="100%" height="280" src="${g.videoUrl}" title="Video tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius:12px"></iframe>
+          </div>
+        ` : `<div>Optional: add your own screen-recording video for this guide.</div>`}
       </div>
 
       <div class="mock-ui">
@@ -743,7 +831,7 @@ function renderComplaintGuides(){
 
       <hr class="sep" />
       <b>Tips / सुझाव</b>
-      <ul class="list">${(g.tips || []).map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+      <ul class="list">${data.tips.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
 
       <div class="badges">
         ${(g.downloads || []).map(d => `<a class="btn small" href="${d.href}" download>${escapeHtml(d.label)}</a>`).join("")}
@@ -751,10 +839,26 @@ function renderComplaintGuides(){
         <button class="btn small listen-btn" data-target="#${g.id}">Listen / सुनें</button>
       </div>
     </section>
-  `).join("");
+  `}).join("");
 
-  initReveal();
-  initAudio();
+    // Add language button event listeners
+    $$(".lang-btn-guide", list).forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const clickedBtn = e.currentTarget;
+        const lang = clickedBtn.dataset.lang;
+        if(lang){
+          currentLang = lang;
+          render();
+        }
+      });
+    });
+
+    initReveal();
+    initAudio();
+  }
+
+  render();
 }
 
 function renderCyberHelp(){
@@ -763,35 +867,72 @@ function renderCyberHelp(){
 
   const immediate = $("#cyberImmediate");
   const types = $("#cyberTypes");
+  
+  let currentLang = "en";
 
-  if(immediate){
-    immediate.innerHTML = `
-      <div class="card feature reveal" style="padding:16px">
-        <div class="kicker">🚨 What to do immediately / तुरंत क्या करें</div>
-        <ul class="list">${cyberImmediateSteps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
-        <div class="badges">
-          <a class="btn danger" href="tel:1930">Call 1930</a>
-          <a class="btn danger" target="_blank" rel="noopener" href="https://cybercrime.gov.in/">Report Cyber Crime Now</a>
-          <button class="btn small listen-btn" data-target="#cyberImmediate">Listen / सुनें</button>
+  function render(){
+    if(immediate){
+      const stepsData = cyberImmediateStepsTranslations[currentLang] || cyberImmediateSteps;
+      immediate.innerHTML = `
+        <div class="card feature reveal" style="padding:16px">
+          <div class="kicker">🚨 What to do immediately / तुरंत क्या करें</div>
+          <ul class="list">${stepsData.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
+          <div class="badges">
+            <a class="btn danger" href="tel:1930">Call 1930</a>
+            <a class="btn danger" target="_blank" rel="noopener" href="https://cybercrime.gov.in/">Report Cyber Crime Now</a>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <label style="font-weight:600;color:#1e293b">Language:</label>
+              ${supportedLanguages.map(lang => `<button class="lang-btn lang-btn-cyber" data-lang="${lang.code}" ${currentLang === lang.code ? 'aria-pressed="true"' : ''}>${lang.flag} ${lang.name}</button>`).join("")}
+            </div>
+          </div>
         </div>
-      </div>
-    `;
+      `;
+      
+      $$(".lang-btn-cyber", immediate).forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const lang = e.currentTarget.dataset.lang;
+          if(lang){
+            currentLang = lang;
+            render();
+          }
+        });
+      });
+    }
+
+    if(types){
+      const crimesData = cyberCrimesTranslations[currentLang] || cyberCrimes;
+      types.innerHTML = `
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
+          <label style="font-weight:600;color:#1e293b">Language:</label>
+          ${supportedLanguages.map(lang => `<button class="lang-btn lang-btn-crimes" data-lang="${lang.code}" ${currentLang === lang.code ? 'aria-pressed="true"' : ''}>${lang.flag} ${lang.name}</button>`).join("")}
+        </div>
+        ${crimesData.map(c => `
+          <div class="card feature reveal">
+            <h3 style="margin:0 0 6px">${escapeHtml(c.title)}</h3>
+            <p style="margin:0;color:#475569">${escapeHtml(c.what)}</p>
+            <hr class="sep" />
+            <b>Do now / अभी करें</b>
+            <ul class="list">${c.doNow.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+          </div>
+        `).join("")}
+      `;
+      
+      $$(".lang-btn-crimes", types).forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const lang = e.currentTarget.dataset.lang;
+          if(lang){
+            currentLang = lang;
+            render();
+          }
+        });
+      });
+    }
+
+    initReveal();
+    initAudio();
   }
 
-  if(types){
-    types.innerHTML = cyberCrimes.map(c => `
-      <div class="card feature reveal">
-        <h3 style="margin:0 0 6px">${escapeHtml(c.title)}</h3>
-        <p style="margin:0;color:#475569">${escapeHtml(c.what)}</p>
-        <hr class="sep" />
-        <b>Do now / अभी करें</b>
-        <ul class="list">${c.doNow.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-      </div>
-    `).join("");
-  }
-
-  initReveal();
-  initAudio();
+  render();
 }
 
 function renderLegalTerms(){
@@ -804,6 +945,7 @@ function renderLegalTerms(){
   if(!chips || !input || !list) return;
 
   let active = "all";
+  let currentLang = "en";
 
   chips.innerHTML = legalTermCategories
     .map(c => `<button class="chip" type="button" data-id="${c.id}" aria-pressed="${c.id === active ? "true" : "false"}">${escapeHtml(c.label)}</button>`)
@@ -821,27 +963,43 @@ function renderLegalTerms(){
 
   function render(){
     const q = input.value.trim().toLowerCase();
-    const filtered = legalTerms.filter(t => {
+    const termsData = legalTermsTranslations[currentLang] || legalTerms;
+    const filtered = termsData.filter(t => {
       if(active !== "all" && t.category !== active) return false;
       if(!q) return true;
       const hay = (t.term + " " + t.meaning + " " + t.simple + " " + t.whenUsed + " " + t.category).toLowerCase();
       return hay.includes(q);
     });
 
-    list.innerHTML = filtered.map(t => `
-      <article id="term-${slug(t.term)}" class="card feature reveal">
-        <div class="kicker">📘 ${escapeHtml(t.term)}</div>
-        <p style="margin:10px 0 0;color:#475569"><b>Meaning:</b> ${escapeHtml(t.meaning)}</p>
-        <p style="margin:6px 0 0;color:#475569"><b>Simple:</b> ${escapeHtml(t.simple)}</p>
-        <p style="margin:6px 0 0;color:#475569"><b>When used:</b> ${escapeHtml(t.whenUsed)}</p>
-        <p style="margin:6px 0 0;color:#475569"><b>Example:</b> ${escapeHtml(t.example)}</p>
-        <p style="margin:10px 0 0"><b>What to do:</b> ${escapeHtml(t.whatToDo)}</p>
-        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn small listen-btn" data-target="#term-${slug(t.term)}">Listen / सुनें</button>
-          <a class="btn small" href="complaint-guide.html">Go to Complaint Guide</a>
-        </div>
-      </article>
-    `).join("");
+    list.innerHTML = `
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px;padding:12px;background:#f1f5f9;border-radius:10px">
+        <label style="font-weight:600;color:#1e293b">Language:</label>
+        ${supportedLanguages.map(lang => `<button class="lang-btn lang-btn-terms" data-lang="${lang.code}" ${currentLang === lang.code ? 'aria-pressed="true"' : ''}>${lang.flag} ${lang.name}</button>`).join("")}
+      </div>
+      ${filtered.map(t => `
+        <article id="term-${slug(t.term)}" class="card feature reveal">
+          <div class="kicker">📘 ${escapeHtml(t.term)}</div>
+          <p style="margin:10px 0 0;color:#475569"><b>Meaning:</b> ${escapeHtml(t.meaning)}</p>
+          <p style="margin:6px 0 0;color:#475569"><b>Simple:</b> ${escapeHtml(t.simple)}</p>
+          <p style="margin:6px 0 0;color:#475569"><b>When used:</b> ${escapeHtml(t.whenUsed)}</p>
+          <p style="margin:6px 0 0;color:#475569"><b>Example:</b> ${escapeHtml(t.example)}</p>
+          <p style="margin:10px 0 0"><b>What to do:</b> ${escapeHtml(t.whatToDo)}</p>
+          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn small" href="complaint-guide.html">Go to Complaint Guide</a>
+          </div>
+        </article>
+      `).join("")}
+    `;
+    
+    $$(".lang-btn-terms", list).forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const lang = e.currentTarget.dataset.lang;
+        if(lang){
+          currentLang = lang;
+          render();
+        }
+      });
+    });
 
     initReveal();
     initAudio();
@@ -1243,6 +1401,60 @@ function renderFooter(){
   }
 }
 
+function initWelcomePopup(){
+  // Check if popup was shown recently (within 2 minutes)
+  const lastShown = localStorage.getItem("welcomePopupTime");
+  const now = Date.now();
+  const TWO_MINUTES = 2 * 60 * 1000; // 2 minutes in milliseconds
+  
+  // If shown within last 2 minutes, don't show again
+  if(lastShown && (now - parseInt(lastShown)) < TWO_MINUTES){
+    return;
+  }
+  
+  // Store current time as the last time popup was shown
+  localStorage.setItem("welcomePopupTime", now.toString());
+  
+  // Show the welcome popup
+  Swal.fire({
+    title: "Welcome! 🛡️",
+    html: `
+      <div style="text-align:left;line-height:1.6">
+        <p><strong>Need help with a legal issue?</strong></p>
+        <p>We help you understand your rights and take the right steps for:</p>
+        <ul style="margin:10px 0;text-align:left">
+          <li>🚨 Cyber fraud & online scams</li>
+          <li>📋 Filing FIR & complaints</li>
+          <li>💳 Consumer rights & refunds</li>
+        </ul>
+      </div>
+    `,
+    icon: "info",
+    confirmButtonText: "Report Urgent Scam",
+    confirmButtonColor: "#ef4444",
+    showDenyButton: true,
+    denyButtonText: "View My Rights",
+    showCancelButton: true,
+    cancelButtonText: "Browse Guides",
+    customClass: {
+      popup: "welcome-popup",
+      title: "welcome-title",
+      htmlContainer: "welcome-content"
+    }
+  }).then(result => {
+    if(result.isConfirmed){
+      // Report Urgent Scam
+      window.location.href = "cyber-help.html";
+    } else if(result.isDenied){
+      // View My Rights
+      window.location.href = "rights.html";
+    } else if(result.dismiss){
+      // Browse Guides - stay on home or scroll
+      document.querySelector("#helpCards")?.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+}
+
 function boot(){
   renderNav();
   initMobileNav();
@@ -1261,6 +1473,11 @@ function boot(){
   setActiveNav();
   initReveal();
   initAudio();
+  
+  // Show welcome popup only on home page (index.html)
+  if(window.location.pathname.endsWith("index.html") || window.location.pathname.endsWith("/")){
+    initWelcomePopup();
+  }
 }
 
 boot();
